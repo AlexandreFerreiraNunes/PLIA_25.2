@@ -1,0 +1,185 @@
+/*
+Alexandre Ferreira Nunes  -  04/11/2025
+Primeiro desafio da matéria de Progamacao logica e inteligencia atificial
+UFU - FEELT - Engenharia de Computacao
+site do desafio: 
+https://rachacuca.com.br/logica/problemas/elementos-quimicos/
+site com o codigo do prolog no SWISH:  
+https://swish.swi-prolog.org/p/PLIA_UFU_E1_12321ECP007.pl
+*/
+
+resolve(S) :-
+  S = laboratorio(_,_,_,_,_),
+
+  %A aluna que gosta do elemento cujo símbolo é Ir está exatamente à direita da aluna de Vermelho.
+  exatamente_a_direita(A,B,S),
+  elemento(A, iridio),
+  camiseta(B, vermelho),
+    
+  %A menina que gosta do Newton tem como seu elemento químico favorito o Carbono.
+  alguma_menina(C,S),
+  cientista(C, newton),
+  elemento(C, carbono),    
+    
+  %Na segunda posição está a aluna que gosta do elemento que é muito usado em Baterias.
+  segunda_posicao(D,S),
+  elemento(D, litio),
+    
+  %A garota de 13 anos está em algum lugar entre as garotas de 15 e 16 anos, nessa ordem.
+  em_algum_lugar_entre(E,F,G,S),
+  idade(E, 13),
+  idade(F, 15),
+  idade(G, 16),
+    
+  %O cientista favorito da aluna de Roxo é o físico Niels Bohr.
+  alguma_menina(H,S),
+  camiseta(H, roxa),
+  cientista(H, bohr),
+    
+  %Talita está ao lado da menina cujo elemento químico favorito é o Lítio.
+  ao_lado(I,D,S),
+  nome(I, talita),
+  elemento(D, litio),
+    
+  %Nádia está exatamente à esquerda de Gisele.
+  exatamente_a_esquerda(J,K,S),
+  nome(J, nadia),
+  nome(K, gisele),
+    
+  %A aluna de camiseta Preta está ao lado da aluna que gosta do elemento de número atômico 3.
+  ao_lado(L,D,S),
+  camiseta(L, preta),
+  elemento(D, litio),
+    
+  %As meninas que gostam de Isaac Newton e Louis Pasteur estão lado a lado.
+  ao_lado(C,M,S),
+  cientista(C, newton),
+  cientista(M, pasteur),
+    
+  %Na quarta posição está a garota que tem um Papagaio.
+  quarta_posicao(N,S),
+  animal(N, papagaio),
+    
+  %A menina de Roxo está exatamente à esquerda da menina cujo cientista favorito é o físico Inglês.
+  exatamente_a_esquerda(H,C,S),
+  camiseta(H, roxa),
+  cientista(C, newton),
+    
+  %A aluna de 14 anos está em algum lugar entre a Elisa e a aluna de 13 anos, nessa ordem.
+  em_algum_lugar_entre(O,P,E,S),
+  idade(O, 14),
+  nome(P, elisa),
+  idade(E, 13),
+    
+  %Gisele está em algum lugar à direita da garota de camiseta Vermelha.
+  em_algum_lugar_a_direita(K,B,S),
+  nome(K, gisele),
+  camiseta(B, vermelho),
+    
+  %A aluna mais nova está exatamente à esquerda da aluna que gosta do "rei dos elementos".
+  exatamente_a_esquerda(Q,C,S),
+  idade(Q, 12),
+  elemento(C, carbono),
+    
+  %A menina que tem um Gato está em algum lugar à direita da menina de Roxo.
+  em_algum_lugar_a_direita(R,H,S),
+  animal(R, gato),
+  camiseta(H, roxa),
+    
+  %A garota que tem uma Tartaruga está em algum lugar entre a garota que gosta do físico Alemão e a garota que tem um Cachorro, nessa ordem
+  em_algum_lugar_entre(T,U,V,S),
+  animal(T, tartaruga),
+  cientista(U, einstein),
+  animal(V, cachorro),
+    
+  %A aluna de Roxo gosta do elemento químico que é muito usado em Fertilizantes.
+  alguma_menina(H,S),
+  camiseta(H, roxa),
+  elemento(H, nitrogenio),
+    
+  %A menina de 15 anos está exatamente à esquerda da menina que tem um Réptil.
+  exatamente_a_esquerda(F,T,S),
+  idade(F, 15),
+  animal(T, tartaruga),
+    
+  %A aluna de camiseta Verde tem uma Tartaruga como animal de estimação.
+  alguma_menina(T,S),
+  camiseta(T, verde),
+  animal(T, tartaruga),
+    
+  %Fechamento
+  alguma_menina(E1,S),
+  elemento(E1, hidrogenio),
+  alguma_menina(A1,S),
+  animal(A1, coelho),
+  alguma_menina(N1,S),
+  nome(N1, camila),
+  alguma_menina(C1,S),
+  cientista(C1, mendel),
+  alguma_menina(CA1,S),
+  camiseta(CA1, azul).
+
+camiseta(menina(C,_,_,_,_,_),C).
+nome(menina(_,N,_,_,_,_),N).
+idade(menina(_,_,I,_,_,_),I).
+elemento(menina(_,_,_,E,_,_),E).
+cientista(menina(_,_,_,_,C,_),C).
+animal(menina(_,_,_,_,_,A),A).
+
+alguma_menina(X,laboratorio(X,_,_,_,_)).
+alguma_menina(X,laboratorio(_,X,_,_,_)).
+alguma_menina(X,laboratorio(_,_,X,_,_)).
+alguma_menina(X,laboratorio(_,_,_,X,_)).
+alguma_menina(X,laboratorio(_,_,_,_,X)).
+
+exatamente_a_esquerda(X,Y,laboratorio(X,Y,_,_,_)).
+exatamente_a_esquerda(X,Y,laboratorio(_,X,Y,_,_)).
+exatamente_a_esquerda(X,Y,laboratorio(_,_,X,Y,_)).
+exatamente_a_esquerda(X,Y,laboratorio(_,_,_,X,Y)).
+
+exatamente_a_direita(X,Y,S):-
+  exatamente_a_esquerda(Y,X,S).
+
+em_algum_lugar_entre(X,Y,Z,laboratorio(Y,X,Z,_,_)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(Y,X,_,Z,_)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(Y,X,_,_,Z)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(Y,_,X,Z,_)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(Y,_,X,_,Z)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(Y,_,_,X,Z)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(_,Y,X,Z,_)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(_,Y,X,_,Z)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(_,Y,_,X,Z)).
+em_algum_lugar_entre(X,Y,Z,laboratorio(_,_,Y,X,Z)).
+
+segunda_posicao(X,laboratorio(_,X,_,_,_)).
+quarta_posicao(X,laboratorio(_,_,_,X,_)).
+
+em_algum_lugar_a_esquerda(X,Y,laboratorio(X,Y,_,_,_)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(X,_,Y,_,_)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(X,_,_,Y,_)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(X,_,_,_,Y)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(_,X,Y,_,_)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(_,X,_,Y,_)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(_,X,_,_,Y)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(_,_,X,Y,_)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(_,_,X,_,Y)).
+em_algum_lugar_a_esquerda(X,Y,laboratorio(_,_,_,X,Y)).
+
+em_algum_lugar_a_direita(X,Y,S) :-
+  em_algum_lugar_a_esquerda(Y,X,S).
+
+ao_lado(X,Y,S) :-
+  exatamente_a_esquerda(X,Y,S);
+  exatamente_a_esquerda(Y,X,S).
+
+/*
+Saida esperada depois do run com o código "resolve(S)"
+S = 
+laboratorio(
+menina(preta,elisa,15,hidrogenio,einstein,coelho),
+menina(verde,camila,14,litio,mendel,tartaruga),
+menina(roxa,talita,12,nitrogenio,bohr,cachorro),
+menina(vermelho,nadia,13,carbono,newton,papagaio),
+menina(azul,gisele,16,iridio,pasteur,gato)
+)
+*/
